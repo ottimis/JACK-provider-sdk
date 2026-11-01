@@ -638,14 +638,16 @@ export type CapabilityMatrix = {
    */
   permissionModes: readonly AgentPermissionMode[]
   /**
-   * Suggested prompt-cache TTL in milliseconds — how long the provider's
+   * Fallback prompt-cache TTL in milliseconds — how long the provider's
    * server-side prompt cache stays warm between user turns before a new
    * cache-write is required. Optional: providers without prompt caching
    * (or without a documented TTL) leave it undefined and the host hides
    * the cache-countdown chip entirely for sessions on that provider.
    *
-   * This is only the **suggested default**: the user can override per
-   * provider in `Settings → Prompt cache` and disable the chip outright.
+   * This only applies until a turn reports `promptCacheTtlMs` on
+   * `turn_result`: the observed value then wins, over a user override in
+   * `Settings → Prompt cache` too. So it covers a session's first turn and
+   * providers that never report a TTL.
    * The host treats this as a UI-only countdown hint — never as a
    * contract for actual cache eviction (the provider is the source of
    * truth at request time).
@@ -691,6 +693,12 @@ export type CapabilityMatrix = {
    * Absent/false ⇒ the host never asks for them.
    */
   promptSuggestions?: boolean
+  /**
+   * The literal command that compacts a session (Claude: `/compact`). The
+   * host delivers it as an ordinary turn and never parses or composes it.
+   * Absent ⇒ the provider cannot compact on request and the host never tries.
+   */
+  compactCommand?: string
 }
 
 /**

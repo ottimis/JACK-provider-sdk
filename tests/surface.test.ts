@@ -1067,7 +1067,7 @@ test('AgentSession: sendNow / ultracode / directories / MCP control / commands /
   })()
 })
 
-test('CapabilityMatrix.sendNow / promptSuggestions and ProviderModelOption.supportsUltracode are optional', () => {
+test('CapabilityMatrix.sendNow / promptSuggestions / compactCommand and ProviderModelOption.supportsUltracode are optional', () => {
   const base: CapabilityMatrix = {
     partialMessages: false,
     hooks: { PreToolUse: false, PostToolUse: false },
@@ -1091,6 +1091,9 @@ test('CapabilityMatrix.sendNow / promptSuggestions and ProviderModelOption.suppo
   assert.equal(base.promptSuggestions, undefined)
   const modern: CapabilityMatrix = { ...base, sendNow: true, promptSuggestions: true }
   assert.equal(modern.sendNow, true)
+  assert.equal(base.compactCommand, undefined)
+  const compacting: CapabilityMatrix = { ...base, compactCommand: '/compact' }
+  assert.equal(compacting.compactCommand, '/compact')
 
   const plain: ProviderModelOption = { value: 'sonnet', label: 'Sonnet' }
   assert.equal(plain.supportsUltracode, undefined)
