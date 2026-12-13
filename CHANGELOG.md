@@ -2,6 +2,16 @@
 
 All notable changes to `@ottimis/jack-provider-sdk` will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.37.0] — 2026-12-13
+
+### Added
+
+Agent-opened sessions (spec `_shared/specs/agent-opened-sessions.md` §3). Type declarations only, no runtime code.
+
+- `CapabilityMatrix.sessionDelegation?: boolean` — sessions of this provider can be opened and driven by an agent with no human in the turn. Declaring it guarantees: `permissionPrompts: 'none'` is honoured (a call that would prompt is denied, never left waiting); a turn delivered to an evicted session resumes it; every turn ends in an observable settle; `readSessionTranscript` returns the settled turns while the process is alive. Absent/false ⇒ never offered as a target of `jack_session_open`. It does not affect the provider as a caller.
+
+No breaking changes — the field is optional.
+
 ## [0.36.0] — 2026-11-01
 
 ### Added

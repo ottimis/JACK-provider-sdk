@@ -699,6 +699,20 @@ export type CapabilityMatrix = {
    * Absent ⇒ the provider cannot compact on request and the host never tries.
    */
   compactCommand?: string
+  /**
+   * Sessions of this provider can be opened and driven by an agent, with no
+   * human in the turn (the host's `jack_session_*` tools). Declaring it means:
+   *   1. `AgentQueryOptions.permissionPrompts: 'none'` is honoured: a call that
+   *      would prompt is denied, never left waiting;
+   *   2. a turn delivered to a session whose process was evicted resumes it;
+   *   3. every turn ends in a settle the host can observe (result or error);
+   *   4. {@link JackProvider.readSessionTranscript} returns the turns settled
+   *      so far while the process is alive.
+   * Absent/false ⇒ the host never offers this provider as a target of
+   * `jack_session_open`. It does not affect the provider as a *parent*
+   * (the caller of the tools needs nothing from its provider).
+   */
+  sessionDelegation?: boolean
 }
 
 /**
